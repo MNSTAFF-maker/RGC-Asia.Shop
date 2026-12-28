@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGC Asia Shop</title>
+<style>
+:root {
+  --bg:#080a0d;
+  --panel:#11151b;
+  --gold:#e6c46b;
+  --text:#f5f2e9;
+  --muted:#9298a2;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+header {
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #29251b;
+  background:#0b0e12;
+}
+.logo {
+  color:var(--gold);
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+nav a {
+  color:#ddd;
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+}
+.hero {
+  text-align:center;
+  padding:75px 20px 55px;
+  background:radial-gradient(ellipse at top,#28200e 0%,#080a0d 65%);
+}
+.hero h1 {
+  font-size:clamp(32px,6vw,58px);
+  margin:0 0 15px;
+  color:var(--gold);
+  letter-spacing:3px;
+}
+.hero p { color:var(--muted); font-size:16px; }
+.hero a, .order {
+  display:inline-block;
+  margin-top:18px;
+  background:var(--gold);
+  color:#111;
+  padding:13px 24px;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:35px 20px 70px;
+}
+.section h2 {
+  color:var(--gold);
+  text-align:center;
+  font-size:28px;
+  margin-bottom:28px;
+}
+.tools {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.tools input, .tools select {
+  background:var(--panel);
+  color:white;
+  border:1px solid #333943;
+  padding:13px;
+  border-radius:5px;
+  font-size:15px;
+}
+.tools input { flex:1; min-width:200px; }
+.tools select { min-width:150px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.product {
+  background:var(--panel);
+  border:1px solid #252a31;
+  border-radius:9px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+.product-image {
+  height:190px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  gap:8px;
+  background:linear-gradient(145deg,#252018,#101318);
+  color:var(--gold);
+  font-size:30px;
+  font-weight:bold;
+}
+.product-image small {
+  font-size:12px;
+  color:#aaa;
+  letter-spacing:2px;
+}
+.product-info { padding:17px; }
+.product-info h3 { margin:0 0 14px; font-size:18px; }
+.details {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+.details strong {
+  display:block;
+  color:#eee;
+  margin-top:5px;
+}
+.price {
+  color:var(--gold) !important;
+  font-size:17px;
+}
+.order {
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  padding:11px;
+}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+  display:none;
+}
+footer {
+  border-top:1px solid #29251b;
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+footer strong { color:var(--gold); }
+@media(max-width:600px) {
+  header { padding:18px; }
+  nav a { margin-left:10px; font-size:12px; }
+  .logo { font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RGC ASIA SHOP</div>
+  <nav>
+    <a href="#products">Skins</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>RGC ASIA SHOP</h1>
+  <p>Premium RGC Skins, Global Ranks & Diamond Membership</p>
+  <a href="#products">EXPLORE PRODUCTS</a>
+</section>
+
+<section class="section" id="products">
+  <h2>OUR PRODUCTS</h2>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search skins..." oninput="filterProducts()">
+    <select id="category" onchange="filterProducts()">
+      <option value="all">All Products</option>
+      <option value="skin">LoD Skins</option>
+    </select>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+  <div class="empty" id="empty">No products found.</div>
+</section>
+
+<section class="section" id="contact">
+  <h2>HOW TO ORDER</h2>
+  <p style="text-align:center;color:#aaa;line-height:1.8">
+    Choose your product and click the WhatsApp order button.
+    Contact us for prices and availability.
+  </p>
+  <div style="text-align:center">
+    <a class="order" style="display:inline-block" 
+       href="https://wa.me/?text=Hello%20RGC%20Asia%20Shop%2C%20I%20want%20to%20place%20an%20order."
+       target="_blank">CONTACT VIA WHATSAPP</a>
+  </div>
+</section>
+
+<footer>
+  <strong>RGC ASIA SHOP</strong><br><br>
+  Premium Gaming Products | RGC Asia<br>
+  © 2026 RGC Asia Shop. All rights reserved.
+</footer>
+
+<script>
+const products = [
+  {id:65,name:"Bounty Hunter"},
+  {id:88,name:"Ice Queen"},
+  {id:73,name:"Silencer"},
+  {id:3,name:"Queen of Pain"},
+  {id:19,name:"Theramore Maiden"},
+  {id:25,name:"Sci-fi Tinker"},
+  {id:28,name:"Lina The Highest"},
+  {id:29,name:"Wild Enchantress"},
+  {id:30,name:"Leshrac the Tormentor"},
+  {id:38,name:"Windrunner D2"},
+  {id:59,name:"Furion on Stag"},
+  {id:60,name:"Ghost Banshee"}
+];
+
+const grid = document.getElementById("productGrid");
+
+function renderProducts(items) {
+  grid.innerHTML = items.map(p => `
+    <article class="product">
+      <div class="product-image">
+        #${p.id}
+        <small>LOD SKIN</small>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="details">
+          <div>Price<strong class="price">Contact us</strong></div>
+          <div>Global Rank<strong>Ask us</strong></div>
+          <div>Local Rank<strong>Ask us</strong></div>
+          <div>Product ID<strong>#${p.id}</strong></div>
+        </div>
+        <a class="order" target="_blank"
+          href="https://wa.me/?text=${encodeURIComponent("Hello RGC Asia Shop, I am interested in "+p.name+" (#"+p.id+"). Please send me the price and details.")}">
+          ORDER VIA WHATSAPP
+        </a>
+      </div>
+    </article>
+  `).join("");
+  document.getElementById("empty").style.display =
+    items.length ? "none" : "block";
+}
+
+function filterProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(search) ||
+    String(p.id).includes(search)
+  );
+  renderProducts(filtered);
+}
+
+renderProducts(products);
+</script>
+
+</body>
+</html>
